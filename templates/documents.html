@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Documents</h3>
+  <a class="btn btn-success" href="/documents/upload">Upload Document</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Uploaded</th>
+      <th>Type</th>
+      <th>Filename</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in documents %}
+    <tr>
+      <td>{{d.uploaded_at}}</td>
+      <td>{{d.doc_type}}</td>
+      <td>{{d.filename}}</td>
+      <td><a class="btn btn-sm btn-outline-primary" href="/uploads/{{d.filename}}" target="_blank">Download</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

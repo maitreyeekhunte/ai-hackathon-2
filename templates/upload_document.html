@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <h3>Upload Document</h3>
+    <form method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label">Document Type</label>
+        <select class="form-select" name="doc_type">
+          <option value="receipt">Receipt</option>
+          <option value="card_statement">Credit Card Statement</option>
+          <option value="bank_statement">Bank Statement</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">File (PDF or image)</label>
+        <input class="form-control" type="file" name="file" accept="application/pdf,image/*" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Upload</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

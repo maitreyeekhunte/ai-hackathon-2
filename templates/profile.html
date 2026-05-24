@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>Profile</h3>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" name="name" value="{{user.name or ''}}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Currency</label>
+        <input class="form-control" name="currency" value="{{user.currency or 'USD'}}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Locale</label>
+        <input class="form-control" name="locale" value="{{user.locale or 'en_US'}}">
+      </div>
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary ms-2" href="/export">Export CSV</a>
+      <a class="btn btn-secondary ms-2" href="/documents">Documents</a>
+    </form>
+    <form method="post" action="/account/delete" onsubmit="return confirm('Delete account and all data? This cannot be undone.');" class="mt-3">
+      <button class="btn btn-danger" type="submit">Delete Account</button>
+    </form>
+    </form>
+  </div>
+</div>
+{% endblock %}

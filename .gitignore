@@ -6,14 +6,18 @@
 
 # Whitelist these directories (and their contents)
 !/scripts/**
+!/scripts/
+!/scripts/**
+!/templates/
 !/templates/**
+!/uploads/
 !/uploads/**
 
 # Whitelist these files
 !/app.py
 !/requirements.txt
 
-# Common Python ignores
+# Common Python ignores (keep virtualenv and caches ignored)
 /.venv/
 __pycache__/
 *.py[cod]
