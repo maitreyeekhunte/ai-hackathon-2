@@ -1,0 +1,19 @@
+# Ignore everything by default
+/*
+
+# Keep this .gitignore
+!.gitignore
+
+# Whitelist these directories (and their contents)
+!/scripts/**
+!/templates/**
+!/uploads/**
+
+# Whitelist these files
+!/app.py
+!/requirements.txt
+
+# Common Python ignores
+/.venv/
+__pycache__/
+*.py[cod]
